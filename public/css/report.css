@@ -1,0 +1,416 @@
+/* End-of-day report and game over. */
+.report-overlay {
+  place-items: start center;
+  overflow-y: auto;
+}
+
+.report {
+  width: min(880px, 100%);
+  margin: 20px 0;
+  padding: 24px 26px;
+  border-top: 8px solid var(--mint);
+  animation: report-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.report.loss {
+  border-top-color: var(--coral);
+}
+
+@keyframes report-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+}
+
+.rep-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.rep-head small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.rep-head small svg {
+  width: 15px;
+  height: 15px;
+}
+
+.rep-head h2 {
+  margin: 4px 0 8px;
+  font: 800 26px var(--font-display);
+}
+
+.rep-head .chip {
+  margin-right: 6px;
+}
+
+.rep-net {
+  position: relative;
+  text-align: right;
+}
+
+.rep-net small {
+  justify-content: flex-end;
+}
+
+.rep-net b {
+  display: block;
+  font: 900 clamp(34px, 5vw, 50px) / 1.05 var(--font-num);
+}
+
+.stamp {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  font: 900 15px var(--font-num);
+  letter-spacing: 0.14em;
+  transform: rotate(8deg);
+  opacity: 0.85;
+  animation: stamp 0.5s 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.profit .stamp {
+  color: var(--mint);
+}
+
+.loss .stamp {
+  color: var(--coral);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(8deg) scale(2.2);
+  }
+}
+
+.rep-top {
+  margin-top: 18px;
+}
+
+.rep-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.gameover .rep-kpis {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rep-kpis > div {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+
+.rep-kpis small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.rep-kpis b {
+  font-size: 19px;
+}
+
+.waterfall {
+  display: grid;
+  gap: 5px;
+}
+
+.w-row {
+  display: grid;
+  grid-template-columns: 190px 1fr 110px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  animation: enter 0.4s calc(var(--i) * 70ms) both;
+}
+
+.w-row b {
+  text-align: right;
+}
+
+.w-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  overflow: hidden;
+}
+
+.w-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  animation: grow 0.8s calc(var(--i) * 70ms + 150ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.w-track i.rev {
+  background: linear-gradient(90deg, #3aa3e3, #1fae78);
+}
+
+.w-track i.cost {
+  background: linear-gradient(90deg, #f08a8f, #e2474e);
+}
+
+@keyframes grow {
+  from {
+    width: 0;
+  }
+}
+
+.w-row.total {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 2px solid var(--ink);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.rep-top > p {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 10px 0 0;
+}
+
+.rep-top > p svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.rep-branch {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+
+.rep-branch header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.rep-branch header > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.rep-branch header .chip em {
+  font-style: normal;
+  font-weight: 800;
+}
+
+.rep-branch header .right {
+  margin-left: auto;
+}
+
+.rep-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.rep-grid h4,
+.rep-news h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.funnel {
+  display: grid;
+  gap: 6px;
+}
+
+.f-step {
+  display: grid;
+  grid-template-columns: 1fr 100px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
+  font-size: 12.5px;
+}
+
+.f-bar {
+  height: 26px;
+  width: var(--w);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  color: #fff;
+  background: linear-gradient(90deg, #26314a, #3a4c74);
+  animation: grow-w 0.8s calc(var(--i) * 120ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.f-step:last-child .f-bar {
+  background: linear-gradient(90deg, #127a52, #1fae78);
+}
+
+@keyframes grow-w {
+  from {
+    width: 0;
+  }
+}
+
+.f-label {
+  font-weight: 700;
+}
+
+.f-step em {
+  grid-column: 1 / -1;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sold {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sold li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+
+.insights {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.insights li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #f2efe7;
+  font-size: 13.5px;
+}
+
+.insights li > span {
+  flex: 1;
+}
+
+.insights li > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.insights li.bad {
+  background: var(--coral-soft);
+}
+
+.insights li.bad > svg {
+  color: var(--coral);
+}
+
+.insights li.good {
+  background: var(--mint-soft);
+}
+
+.insights li.good > svg {
+  color: var(--mint);
+}
+
+.rep-news {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--paper-2);
+}
+
+.rep-news h4 svg {
+  width: 14px;
+  height: 14px;
+}
+
+.rep-news p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.rep-news p.bad {
+  color: #a3242b;
+}
+
+.rep-news p.good {
+  color: #127a52;
+}
+
+.report footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.gameover {
+  margin: auto;
+}
+
+.gameover h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font: 800 28px var(--font-display);
+  color: var(--coral);
+}
+
+.gameover h2 svg {
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 700px) {
+  .rep-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .w-row {
+    grid-template-columns: 110px 1fr 90px;
+  }
+  .rep-grid {
+    grid-template-columns: 1fr;
+  }
+  .rep-head {
+    flex-direction: column;
+  }
+}
